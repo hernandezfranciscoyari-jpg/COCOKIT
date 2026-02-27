@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cocokit</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;500;700;900&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+<style>
+:root{
+--verde:#00C897;
+--azul:#0F3460;
+--arena:#F9F5E7;
+--amarillo:#FFD93D;
+}
+
+*{margin:0;padding:0;box-sizing:border-box;}
+
+body{
+font-family:'Montserrat',sans-serif;
+background:linear-gradient(180deg,var(--verde),var(--azul));
+color:white;
+overflow-x:hidden;
+}
+
+/* INTRO */
+.intro{
+position:fixed;
+width:100%;
+height:100%;
+background:linear-gradient(180deg,var(--verde),var(--azul));
+display:flex;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+z-index:5000;
+animation:fadeOut 4s forwards 4s;
+}
+
+@keyframes fadeOut{
+to{opacity:0;visibility:hidden;}
+}
+
+.write-text{
+font-size:4rem;
+font-weight:900;
+border-right:4px solid white;
+white-space:nowrap;
+overflow:hidden;
+width:0;
+animation:typing 4s steps(8) forwards;
+}
+
+@keyframes typing{
+to{width:8ch;}
+}
+
+.pencil{
+font-size:40px;
+margin-top:20px;
+animation:bounce 1s infinite alternate;
+}
+
+@keyframes bounce{
+to{transform:translateY(-10px);}
+}
+
+/* NAV */
+nav{
+position:fixed;
+width:100%;
+display:flex;
+justify-content:center;
+gap:60px;
+padding:20px;
+background:rgba(255,255,255,0.08);
+backdrop-filter:blur(20px);
+z-index:1000;
+}
+
+nav a{
+color:white;
+text-decoration:none;
+font-weight:500;
+}
+
+/* HERO */
+.hero{
+min-height:100vh;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+text-align:center;
+}
+
+.coco{
+font-size:130px;
+position:relative;
+animation:float 4s ease-in-out infinite;
+}
+
+@keyframes float{
+0%,100%{transform:translateY(0);}
+50%{transform:translateY(-20px);}
+}
+
+/* GUIÑO NATURAL */
+.eye{
+position:absolute;
+top:45px;
+left:65px;
+width:20px;
+height:20px;
+background:black;
+border-radius:50%;
+animation:blink 3s infinite;
+}
+
+@keyframes blink{
+0%,85%,100%{height:20px;}
+88%{height:2px;}
+92%{height:20px;}
+95%{height:2px;}
+97%{height:20px;}
+}
+
+.smile{
+position:absolute;
+top:80px;
+left:50px;
+width:40px;
+height:20px;
+border-bottom:4px solid black;
+border-radius:0 0 40px 40px;
+}
+
+.hero h1{
+font-size:9rem;
+font-weight:900;
+letter-spacing:10px;
+}
+
+.hero h2{
+font-size:2rem;
+}
+
+/* PRODUCTOS */
+.productos{
+padding:120px 40px;
+background:var(--arena);
+color:var(--azul);
+}
+
+.productos h2{
+text-align:center;
+font-size:4rem;
+margin-bottom:60px;
+}
+
+.grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+gap:40px;
+}
+
+.card{
+background:white;
+padding:30px;
+border-radius:25px;
+box-shadow:0 15px 40px rgba(0,0,0,0.15);
+transition:0.3s;
+}
+
+.card:hover{transform:translateY(-10px) rotate(-1deg);}
+
+.price{
+font-size:1.4rem;
+margin:10px 0;
+color:var(--verde);
+font-weight:700;
+}
+
+.details{
+display:none;
+margin:10px 0;
+font-size:0.9rem;
+}
+
+button{
+padding:10px 20px;
+border:none;
+border-radius:25px;
+background:var(--verde);
+color:white;
+cursor:pointer;
+margin-top:5px;
+transition:0.3s;
+}
+
+button:hover{
+background:var(--amarillo);
+color:var(--azul);
+transform:scale(1.1);
+}
+
+/* CARRITO */
+.cart{
+position:fixed;
+right:-400px;
+top:0;
+width:360px;
+height:100%;
+background:white;
+color:#333;
+padding:20px;
+transition:0.4s;
+overflow:auto;
+z-index:2000;
+}
+
+.cart.active{right:0;}
+
+.close-cart{
+text-align:right;
+cursor:pointer;
+font-weight:bold;
+}
+
+.cart-toggle{
+position:fixed;
+right:20px;
+bottom:20px;
+background:var(--amarillo);
+padding:15px;
+border-radius:50%;
+cursor:pointer;
+font-size:22px;
+}
+
+.cart-count{
+position:absolute;
+top:-8px;
+right:-8px;
+background:red;
+color:white;
+border-radius:50%;
+font-size:12px;
+padding:3px 7px;
+}
+
+/* QR */
+.qr-section{
+text-align:center;
+padding:80px;
+background:white;
+color:#333;
+}
+
+/* BURBUJAS */
+.bubble{
+position:fixed;
+bottom:-100px;
+background:rgba(255,255,255,0.2);
+border-radius:50%;
+animation:rise linear infinite;
+}
+
+@keyframes rise{
+to{transform:translateY(-120vh);}
+}
+</style>
+</head>
+
+<body>
+
+<div class="intro">
+<div class="write-text">COCOKIT</div>
+<div class="pencil">✏</div>
+</div>
+
+<nav>
+<a href="#inicio">Inicio</a>
+<a href="#productos">Productos</a>
+<a href="#contacto">Contacto</a>
+</nav>
+
+<section class="hero" id="inicio">
+<div class="coco" id="coco">
+🥥
+<div class="eye"></div>
+<div class="smile"></div>
+</div>
+<h1>COCOKIT</h1>
+<h2>Respira. Luego continúa.</h2>
+</section>
+
+<!-- PRODUCTOS -->
+<section class="productos" id="productos">
+<h2>Nuestros Kits</h2>
+<div class="grid">
+
+<div class="card">
+<h3>Exámen Final</h3>
+<div class="price">$100</div>
+<button onclick="toggleDetails(this)">Ver contenido</button>
+<div class="details">Libreta, Sacapuntas, Snacks, Pluma tricolor, Marcatextos, Corrector, Lápiz, Guía, Goma, Juguete anti estrés.</div>
+<button onclick="addToCart('Exámen Final',100)">Agregar</button>
+</div>
+
+<div class="card">
+<h3>Por Si Acaso</h3>
+<div class="price">$35</div>
+<button onclick="toggleDetails(this)">Ver contenido</button>
+<div class="details">Snacks, Guía, Marcatextos, Juguete anti estrés, Lápiz, Goma, Sacapuntas.</div>
+<button onclick="addToCart('Por Si Acaso',35)">Agregar</button>
+</div>
+
+<div class="card">
+<h3>Todo Listo</h3>
+<div class="price">$60</div>
+<button onclick="toggleDetails(this)">Ver contenido</button>
+<div class="details">Snacks, Pluma tricolor, Lápiz, Corrector, Sacapuntas, Guía, Goma, Juguete anti estrés.</div>
+<button onclick="addToCart('Todo Listo',60)">Agregar</button>
+</div>
+
+<div class="card">
+<h3>Paso con 6</h3>
+<div class="price">$20</div>
+<button onclick="toggleDetails(this)">Ver contenido</button>
+<div class="details">Snacks, Juguete anti estrés, Lápiz, Goma, Sacapuntas, Guía.</div>
+<button onclick="addToCart('Paso con 6',20)">Agregar</button>
+</div>
+
+</div>
+</section>
+
+<!-- QR -->
+<section class="qr-section">
+<h2>Comparte Cocokit 📲</h2>
+<div id="qrcode"></div>
+</section>
+
+<script>
+/* QR */
+new QRCode(document.getElementById("qrcode"), {
+text: window.location.href,
+width: 200,
+height: 200
+});
+
+/* BURBUJAS */
+for(let i=0;i<30;i++){
+let bubble=document.createElement("div");
+bubble.className="bubble";
+bubble.style.left=Math.random()*100+"%";
+bubble.style.width=bubble.style.height=(10+Math.random()*30)+"px";
+bubble.style.animationDuration=(6+Math.random()*6)+"s";
+document.body.appendChild(bubble);
+}
+
+/* FUNCIONES CARRITO */
+let cart=[];
+function toggleDetails(btn){
+let details=btn.nextElementSibling;
+details.style.display=details.style.display==="block"?"none":"block";
+}
+function addToCart(name,price){
+cart.push({name,price});
+alert("🥥 Agregado al carrito");
+}
+</script>
+
+</body>
+</html>
